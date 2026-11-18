@@ -1,0 +1,20 @@
+{
+  "name": "livecall-example-node-server",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Reference backend for livecall: HTTP routes + a WebSocket event channel. Demo auth only.",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@princenedjoh/livecall-core": "*",
+    "@princenedjoh/livecall-server": "*",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.0",
+    "tsx": "^4.19.0"
+  }
+}

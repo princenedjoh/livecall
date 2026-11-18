@@ -1,0 +1,32 @@
+name: Release
+
+# Push a tag like v0.1.0 to publish every package. Uses npm Trusted Publishing (OIDC),
+# so no long-lived NPM_TOKEN is needed. Configure each package on npmjs.com:
+# Settings -> Trusted Publisher -> GitHub Actions -> this repo + workflow "release.yml".
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+      - name: Publish in dependency order
+        run: |
+          for p in core livekit react react-native server native-calling ui-web ui-native; do
+            npm publish --workspace "packages/$p" --provenance --access public
+          done

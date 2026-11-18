@@ -1,0 +1,69 @@
+{
+  "name": "@princenedjoh/livecall-ui-native",
+  "version": "0.1.0",
+  "description": "Optional, themeable call screen for livecall on React Native. Everything in it can be replaced.",
+  "keywords": [
+    "livekit",
+    "react-native",
+    "call",
+    "ui",
+    "components"
+  ],
+  "homepage": "https://github.com/princenedjoh/livecall#readme",
+  "bugs": {
+    "url": "https://github.com/princenedjoh/livecall/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/princenedjoh/livecall.git",
+    "directory": "packages/ui-native"
+  },
+  "license": "MIT",
+  "author": "Prince Nedjoh (https://github.com/princenedjoh)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@princenedjoh/livecall-core": "^0.1.0",
+    "@princenedjoh/livecall-react-native": "^0.1.0"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.73"
+  },
+  "devDependencies": {
+    "@livekit/react-native": "^2.9.8",
+    "@livekit/react-native-webrtc": "^137.0.3",
+    "livekit-client": "^2.23.0",
+    "react": "^18.3.1",
+    "react-native": "^0.76.0"
+  }
+}

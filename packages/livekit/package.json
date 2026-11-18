@@ -1,0 +1,63 @@
+{
+  "name": "@princenedjoh/livecall-livekit",
+  "version": "0.1.0",
+  "description": "LiveKit transport for livecall. Shared by the web and React Native packages.",
+  "keywords": [
+    "livekit",
+    "webrtc",
+    "voice",
+    "video",
+    "call"
+  ],
+  "homepage": "https://github.com/princenedjoh/livecall#readme",
+  "bugs": {
+    "url": "https://github.com/princenedjoh/livecall/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/princenedjoh/livecall.git",
+    "directory": "packages/livekit"
+  },
+  "license": "MIT",
+  "author": "Prince Nedjoh (https://github.com/princenedjoh)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@princenedjoh/livecall-core": "^0.1.0"
+  },
+  "peerDependencies": {
+    "livekit-client": "^2.23.0"
+  },
+  "devDependencies": {
+    "livekit-client": "^2.23.0"
+  }
+}
