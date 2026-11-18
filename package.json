@@ -10,10 +10,10 @@
     "examples/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
+    "build": "npm run build -w packages/core && npm run build -w packages/livekit && npm run build -w packages/react && npm run build -w packages/react-native && npm run build -w packages/native-calling && npm run build -w packages/server && npm run build -w packages/ui-web && npm run build -w packages/ui-native",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run build && npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
